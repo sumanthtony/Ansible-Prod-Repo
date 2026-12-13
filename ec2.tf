@@ -61,8 +61,6 @@ resource "aws_vpc_security_group_ingress_rule" "allow_http" {
 
 resource "aws_vpc_security_group_egress_rule" "allow_all_traffic" {
   security_group_id = aws_security_group.my_sg.id
-  from_port = 0
-  to_port = 0
   ip_protocol = "-1"
   cidr_ipv4 = "10.0.0.0/16"
 }
