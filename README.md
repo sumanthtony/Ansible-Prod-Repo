@@ -71,6 +71,11 @@ ansible_ssh_private_key_file=/home/ubuntu/keys/terraform-kp
 
 
 
+<img width="950" height="392" alt="image" src="https://github.com/user-attachments/assets/d1930ff8-8044-4d02-ab67-6b4378fe1343" />
+
+
+
+
 
 
 
