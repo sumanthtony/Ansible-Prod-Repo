@@ -1,21 +1,22 @@
 # Private scope which doesn't change in runtime = terraform locals
 # We can re-use these locals within these scoped file only
 
-locals {
-  ec2_key_name = var.env == "dev" ? "terraform-kp" : "terraform-kp-prod"
-}
+#locals {
+ # ec2_key_name = var.env == "dev" ? "terraform-kp" : "terraform-kp-prod"
+#}
 
 resource "aws_instance" "my_instance" {
   tags = {
-    Name = var.ec2_instance_name
+    Name = "IAC-SERVER"
   }
-  ami = "ami-02fffd5f990bcc920"
-  instance_type = var.ec2_instance_type
+  ami = "ami-0f5960456b81f5f88"  # UBUNTU AMI-ID 
+  instance_type = "t3.micro"
   key_name = aws_key_pair.my-kp.key_name
   vpc_security_group_ids = [aws_security_group.my_sg.id]
+  count = 3
 
   root_block_device {
-    volume_size = var.ec2_instance_volume
+    volume_size = 10
     volume_type = "gp3"
 }
 
@@ -23,8 +24,8 @@ resource "aws_instance" "my_instance" {
 
 
 resource "aws_key_pair" "my-kp" {
-  key_name = local.ec2_key_name
-  public_key = file("~/Terraform-PROD-code-repo/terraform-advanced/terraform-kp.pub")
+  key_name = "terraform-kp"
+  public_key = file("~/Ansible-Prod-Repo/terraform-kp.pub")
 }
 
 resource "aws_default_vpc" "my_vpc" {
@@ -44,6 +45,14 @@ resource "aws_vpc_security_group_ingress_rule" "allow_http" {
   security_group_id = aws_security_group.my_sg.id
   from_port = 80
   to_port = 80
+  ip_protocol = "TCP"
+  cidr_ipv4 = "10.0.0.0/16"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "allow_http" {
+  security_group_id = aws_security_group.my_sg.id
+  from_port = 22
+  to_port = 22
   ip_protocol = "TCP"
   cidr_ipv4 = "10.0.0.0/16"
 }
