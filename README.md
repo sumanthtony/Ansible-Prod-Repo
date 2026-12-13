@@ -15,7 +15,9 @@ Ansible Control node & worker node set up diagram
 
 <img width="680" height="281" alt="image" src="https://github.com/user-attachments/assets/dc4dbc4f-ccd4-4090-9641-b1445e8528f4" />
 
-Note: Here ansible_host is a variable
+Note: 
+1. Here **ansible_host** is a variable (local variable)
+2. Here **ansible_python_interpretor** is a variable (global variable)
 
 
 
