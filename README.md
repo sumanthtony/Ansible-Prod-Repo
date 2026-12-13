@@ -43,6 +43,16 @@ Note:
 1. Here **ansible_host** is a variable (local variable)
 2. Here **ansible_python_interpretor** is a variable (global variable)
 
+[servers]
+worker-ubuntu ansible_host=54.67.147.221
+worker-amazon ansible_host=3.101.27.16
+worker-redhat ansible_host=18.145.133.147
+
+[all:vars]    
+ansible_python_interpretor=/usr/bin/python3
+ansible_ssh_private_key_file=/home/ubuntu/keys/terraform-kp
+# Here we can also give [servers:vars] or [all:vars] both are same
+
 
 
 
