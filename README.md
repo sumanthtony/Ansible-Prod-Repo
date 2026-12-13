@@ -5,4 +5,7 @@ Ansible Control node & worker node set up diagram
 
 <img width="704" height="407" alt="image" src="https://github.com/user-attachments/assets/41ebe5a0-e426-4b48-9459-f4122d8fb82d" />
 
+<img width="902" height="443" alt="image" src="https://github.com/user-attachments/assets/9278a537-7e51-4591-8232-26e1d040f2ef" />
+
+
 
