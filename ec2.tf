@@ -48,21 +48,21 @@ resource "aws_vpc_security_group_ingress_rule" "allow_http" {
   from_port = 80
   to_port = 80
   ip_protocol = "TCP"
-  cidr_ipv4 = "10.0.0.0/16"
+  cidr_ipv4 = "0.0.0.0/0"
 }
 
-resource "aws_vpc_security_group_ingress_rule" "allow_http" {
+resource "aws_vpc_security_group_ingress_rule" "allow_ssh" {
   security_group_id = aws_security_group.my_sg.id
   from_port = 22
   to_port = 22
   ip_protocol = "TCP"
-  cidr_ipv4 = "10.0.0.0/16"
+  cidr_ipv4 = "0.0.0.0/0"
 }
 
 resource "aws_vpc_security_group_egress_rule" "allow_all_traffic" {
   security_group_id = aws_security_group.my_sg.id
   ip_protocol = "-1"
-  cidr_ipv4 = "10.0.0.0/16"
+  cidr_ipv4 = "0.0.0.0/0"
 }
 
 #resource "aws_ec2_instance_state" "my_instance_state" {
