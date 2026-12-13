@@ -15,9 +15,39 @@ Ansible Control node & worker node set up diagram
 
 <img width="680" height="281" alt="image" src="https://github.com/user-attachments/assets/dc4dbc4f-ccd4-4090-9641-b1445e8528f4" />
 
+Note: if we try to install automatically we don't get any config files by default in /etc/ansible, we need to create it.
+
+mkdir -p /etc/ansible
+
+==> In /etc/ansible/ folder === it should have 3 files (ansible.cfg, hosts, roles), we need to provide write permissions to hosts to edit and save.
+
+sudo chmod 664 hosts
+
+-rw-rw-r-- 1 root root 0 Dec 13 07:36 hosts
+ubuntu@control-node-ubuntu:/etc/ansible$ sudo chown ubuntu hosts 
+ubuntu@control-node-ubuntu:/etc/ansible$ ls -l
+total 0
+-rw-rw-r-- 1 ubuntu root 0 Dec 13 07:36 hosts
+
+Note: 
+
+1. if the file is giving read-only file change the permissions
+2. Since we are performing and connecting through SSH keys we need to bring our PRIVATE KEY (since while connecting the control-node-ubuntu we have connected using public key so both public & private keys should be there to connect and work accordingly) to our CONTROL-NODE-UBUNTU server and provide a path 
+
+NOTE: To generate example config file with all defaulted settings commented out:
+
+ansible-config init --disabled > ansible.cfg
+
+
 Note: 
 1. Here **ansible_host** is a variable (local variable)
 2. Here **ansible_python_interpretor** is a variable (global variable)
+
+
+
+
+<img width="757" height="462" alt="image" src="https://github.com/user-attachments/assets/b3d60b0a-2ab4-4bc5-a744-7417a26e2fe2" />
+
 
 
 
