@@ -73,6 +73,10 @@ ansible_ssh_private_key_file=/home/ubuntu/keys/terraform-kp
 
 <img width="950" height="392" alt="image" src="https://github.com/user-attachments/assets/d1930ff8-8044-4d02-ab67-6b4378fe1343" />
 
+<img width="949" height="307" alt="image" src="https://github.com/user-attachments/assets/be64b6c4-6be5-4695-a48b-c021b5937279" />
+
+# Like using above picture we can perform any ac-hoc commands and try to ping and execute on multiple worker-nodes and can write playbooks and execute it
+
 
 
 
