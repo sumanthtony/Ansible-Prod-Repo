@@ -51,6 +51,12 @@ worker-amazon ansible_host=3.101.27.16
 
 worker-redhat ansible_host=18.145.133.147
 
+worker-redhat ansible_user=ec2-user
+
+worker-amazon ansible_user=ec2-user
+
+worker-ubuntu ansible_user=ubuntu
+
 [all:vars]    
 
 ansible_python_interpretor=/usr/bin/python3
@@ -63,6 +69,9 @@ ansible_ssh_private_key_file=/home/ubuntu/keys/terraform-kp
 
 
 <img width="757" height="462" alt="image" src="https://github.com/user-attachments/assets/b3d60b0a-2ab4-4bc5-a744-7417a26e2fe2" />
+
+<img width="358" height="196" alt="image" src="https://github.com/user-attachments/assets/107c2c9d-e352-4dfa-a8fb-6a21b085cc11" />
+
 
 
 
