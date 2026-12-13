@@ -7,13 +7,15 @@
 
 resource "aws_instance" "my_instance" {
   tags = {
-    Name = "IAC-SERVER"
+    Name = each.key   # It will get each unique name from the variable we have given for the instances
+    OSFamily = each.value.os_family
   }
-  ami = "ami-0f5960456b81f5f88"  # UBUNTU AMI-ID 
-  instance_type = "t3.micro"
+  for_each = var.instances # In variables we have 4 instances
+  ami = each.value.ami  # Iterate through each instances and give its AMI value
+  instance_type = each.value.instance_type
   key_name = aws_key_pair.my-kp.key_name
   vpc_security_group_ids = [aws_security_group.my_sg.id]
-  count = 3
+  
 
   root_block_device {
     volume_size = 10
