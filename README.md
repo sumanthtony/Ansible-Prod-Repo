@@ -65,7 +65,7 @@ ansible_ssh_private_key_file=/home/ubuntu/keys/terraform-kp
 
 # Here we can also give [servers:vars] or [all:vars] both are same
 
-# NOTE: If we want we can directly create **hosts.ini** file and write all configurations and instead of creating a /etc/ansible path and writing inside it.
+# NOTE: If we want we can directly create **hosts.ini** file and write all configurations and instead of creating a /etc/ansible path and writing inside it. Even the key-pair also we can create in home or any directory and provide the path in hosts.ini file
 
 ==> Command to check the connection between worker-nodes with hosts.ini = **ansible -i hosts.ini servers -m ping**
 
