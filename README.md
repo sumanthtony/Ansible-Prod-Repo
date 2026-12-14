@@ -69,6 +69,8 @@ ansible_ssh_private_key_file=/home/ubuntu/keys/terraform-kp
 
 ==> Command to check the connection between worker-nodes with hosts.ini = **ansible -i hosts.ini servers -m ping**
 
+==> To run as root user = **ansible -i hosts.ini servers -m ping --become**
+
 <img width="703" height="435" alt="image" src="https://github.com/user-attachments/assets/c10e9d19-21b6-47bf-8679-46385e15ab0c" />
 
 
